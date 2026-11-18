@@ -1,0 +1,15 @@
+Project ID: 98
+Title: Creating JVM Language
+Category: Programming Language
+Language: Java
+Source Tutorial URL: http://jakubdziworski.github.io/categories.html#Enkel-ref
+
+SKILLS USED:
+- JVM ClassFile binary specification (0xCAFEBABE header, Constant Pool, Code attributes)
+- Bytecode instruction emission (stack ops, locals, arithmetic, static/virtual calls)
+- Relative 16-bit signed jump target backpatching for if/else and loops
+- Recursive-descent parsing and local variable slot allocation
+- Dynamic JVM class loading via ClassLoader.defineClass and reflection
+
+WHAT I LEARNED MAKING THIS:
+Writing a raw JVM .class emitter without ASM reveals how clean and uniform the JVM stack machine actually is. Every expression leaves its result on top of the operand stack, making arithmetic and nested recursive calls (like fact(n - 1)) map almost 1-to-1 from AST traversal to opcodes. Managing the 1-based Constant Pool, computing signed relative branch offsets for if_icmp* and goto, and using ClassFile version 49.0 so the host JDK 21 verifier accepts and JIT-compiles our emitted bytecode in memory reinforced every detail of JVM classfile structure.
