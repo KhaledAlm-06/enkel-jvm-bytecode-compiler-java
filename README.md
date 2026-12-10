@@ -2,11 +2,19 @@
 
 - **Category:** Programming Language
 - **Language:** Java (JDK 21 Standard Library only)
-- **Original Tutorial:** [Jakub Dziworski — Creating a JVM Language (Enkel)](http://jakubdziworski.github.io/categories.html#Enkel-ref)
+- **Built from:** [Build Your Own X](https://github.com/codecrafters-io/build-your-own-x) ([Build your own Programming Language](https://github.com/codecrafters-io/build-your-own-x#build-your-own-programming-language))
+- **Specific Guide & Repo:** [Creating JVM Language (Enkel)](http://jakubdziworski.github.io/categories.html#Enkel-ref) by Jakub Dziworski ([JakubDziworski/Enkel-JVM-language](https://github.com/JakubDziworski/Enkel-JVM-language))
 
 ## Overview
 
 A genuine compiler for the **Enkel** JVM language written from scratch in pure Java without ASM or external bytecode libraries. It lexes and parses Enkel source code, compiles it into a real binary **JVM `.class` file (`0xCAFEBABE`)**, and dynamically loads and executes the compiled class on the live JDK 21 Virtual Machine.
+
+## What I Learned
+
+- How binary JVM `.class` files are structured at the byte level (`0xCAFEBABE` magic header, 1-indexed constant pool, method descriptors, and `Code` attributes) without relying on ASM.
+- How a stack-machine backend maps expressions, local variables, and function calls directly onto JVM opcodes like `iload`, `istore`, `imul`, and `invokestatic`.
+- Why forward control-flow jumps in `if`/`else` blocks and `for` loops require emitting placeholder branch offsets first and backpatching signed 16-bit offsets once the target address is known.
+- How a custom `ClassLoader` (`defineClass`) lets a host Java program load and execute freshly emitted bytecode in memory.
 
 ## Key Modules & Architecture
 
